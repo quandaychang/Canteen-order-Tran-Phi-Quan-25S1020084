@@ -19,10 +19,18 @@ def them_vao_gio(ma_mon, so_luong):
     if so_luong_moi > item["con_lai"]:
         return False
 
-
 def xem_gio_hang():
-    pass
+    if not gio_hang:
+        return 0
 
+    tong_tien = 0
+    for ma_mon, so_luong in gio_hang.items():
+        item = _tim_mon(ma_mon)
+        if item is not None:
+            thanh_tien = item["gia"] * so_luong
+            tong_tien += thanh_tien
+            print(f"- {item['ten']}: số lượng = {so_luong}, thành tiền = {thanh_tien}")
+    return tong_tien
 
 def thanh_toan(tien_khach_dua):
     pass
