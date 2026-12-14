@@ -46,6 +46,14 @@ def thanh_toan(tien_khach_dua):
     if tien_khach_dua < tong_phai_tra:
         return -1
 
+    for ma_mon, so_luong in gio_hang.items():
+        item = _tim_mon(ma_mon)
+        if item is not None:
+            item["con_lai"] -= so_luong
+
+    gio_hang.clear()
+    return tien_khach_dua - tong_phai_tra
+
 
 if __name__ == "__main__":
     print("Đặt món căng tin")
