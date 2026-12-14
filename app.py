@@ -33,7 +33,18 @@ def xem_gio_hang():
     return tong_tien
 
 def thanh_toan(tien_khach_dua):
-    pass
+    if not gio_hang:
+        return -1
+
+    tong_tien_mon = 0
+    for ma_mon, so_luong in gio_hang.items():
+        item = _tim_mon(ma_mon)
+        if item is not None:
+            tong_tien_mon += item["gia"] * so_luong
+
+    tong_phai_tra = tong_tien_mon + PHI_DONG_GOI
+    if tien_khach_dua < tong_phai_tra:
+        return -1
 
 
 if __name__ == "__main__":
