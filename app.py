@@ -19,7 +19,6 @@ def them_vao_gio(ma_mon, so_luong):
     if so_luong_moi > item["con_lai"]:
         return False
 
-
 def xem_gio_hang():
     if not gio_hang:
         return 0
@@ -32,7 +31,6 @@ def xem_gio_hang():
             tong_tien += thanh_tien
             print(f"- {item['ten']}: số lượng = {so_luong}, thành tiền = {thanh_tien}")
     return tong_tien
-
 
 def thanh_toan(tien_khach_dua):
     pass
